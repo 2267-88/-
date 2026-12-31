@@ -1,0 +1,94 @@
+{
+  "character": "Lumi",
+  "cell_size": [
+    128,
+    128
+  ],
+  "sprite_sheet_size": [
+    560,
+    848
+  ],
+  "gap": 16,
+  "origin": "bottom_center",
+  "visual_safe_area": [
+    112,
+    112
+  ],
+  "frame_count": 20,
+  "rows": [
+    {
+      "action": "idle",
+      "frames": 4,
+      "loop": true
+    },
+    {
+      "action": "walk",
+      "frames": 4,
+      "loop": true
+    },
+    {
+      "action": "jump",
+      "frames": 3,
+      "loop": false
+    },
+    {
+      "action": "attack",
+      "frames": 3,
+      "loop": false
+    },
+    {
+      "action": "hurt",
+      "frames": 3,
+      "loop": false
+    },
+    {
+      "action": "win",
+      "frames": 3,
+      "loop": false
+    }
+  ],
+  "frame_files": [
+    "idle_01.png",
+    "idle_02.png",
+    "idle_03.png",
+    "idle_04.png",
+    "walk_01.png",
+    "walk_02.png",
+    "walk_03.png",
+    "walk_04.png",
+    "jump_01.png",
+    "jump_02.png",
+    "jump_03.png",
+    "attack_01.png",
+    "attack_02.png",
+    "attack_03.png",
+    "hurt_01.png",
+    "hurt_02.png",
+    "hurt_03.png",
+    "win_01.png",
+    "win_02.png",
+    "win_03.png"
+  ],
+  "trae_import": {
+    "texture_type": "sprite_sheet",
+    "columns": 4,
+    "rows": 6,
+    "frame_width": 128,
+    "frame_height": 128,
+    "horizontal_spacing": 16,
+    "vertical_spacing": 16,
+    "pivot": "bottom_center",
+    "animation_fps_suggested": {
+      "idle": 6,
+      "walk": 10,
+      "jump": 10,
+      "attack": 12,
+      "hurt": 10,
+      "win": 8
+    },
+    "loop": [
+      "idle",
+      "walk"
+    ]
+  }
+}

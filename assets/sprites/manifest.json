@@ -1,0 +1,67 @@
+{
+ "lumi": {
+  "idle": [
+   "idle_0.png"
+  ],
+  "walk": [
+   "walk_0.png"
+  ],
+  "jump": [
+   "jump_0.png"
+  ],
+  "attack": [
+   "attack_0.png"
+  ],
+  "hit": [
+   "hit_0.png"
+  ],
+  "victory": [
+   "victory_0.png"
+  ]
+ },
+ "mian": {
+  "idle": [
+   "idle_0.png"
+  ],
+  "walk": [
+   "walk_0.png"
+  ],
+  "jump": [
+   "jump_0.png"
+  ],
+  "attack": [
+   "attack_0.png"
+  ],
+  "hit": [
+   "hit_0.png"
+  ],
+  "victory": [
+   "victory_0.png"
+  ]
+ },
+ "shan": {
+  "idle": [
+   "idle_0.png",
+   "idle_1.png",
+   "idle_2.png"
+  ],
+  "walk": [
+   "walk_0.png",
+   "walk_1.png",
+   "walk_2.png",
+   "walk_3.png"
+  ],
+  "jump": [
+   "jump_0.png"
+  ],
+  "attack": [
+   "attack_0.png"
+  ],
+  "hit": [
+   "hit_0.png"
+  ],
+  "victory": [
+   "victory_0.png"
+  ]
+ }
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#101a2e" />
+<title>芒兽限时行</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<noscript>
+  <div style="position:fixed;left:0;right:0;top:0;bottom:0;background:#101a2e;color:#fff;display:flex;align-items:center;justify-content:center;font:16px/1.8 sans-serif;text-align:center;padding:24px;z-index:999">
+    请开启浏览器的 JavaScript 后再打开《芒兽限时行》
+  </div>
+</noscript>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- ================= 游戏内 HUD ================= -->
+    <div id="hud" class="layer hidden">
+      <div class="hud-top">
+        <div class="hearts" id="hearts"></div>
+        <div class="timer-box"><span class="timer-icon">⏱</span><span id="timerText">00:00.0</span></div>
+        <button class="hud-exit" id="btnExitLevel">退出</button>
+      </div>
+      <div class="buffs" id="buffs"></div>
+
+      <!-- 左手：蛋仔式摇杆（上跳 / 下变小 / 左右移动） -->
+      <div class="stick" id="stick">
+        <div class="stick-base"></div>
+        <div class="stick-ring"></div>
+        <div class="stick-knob" id="stickKnob"></div>
+        <span class="stick-hint up">跳</span>
+        <span class="stick-hint down">小</span>
+        <span class="stick-hint left">←</span>
+        <span class="stick-hint right">→</span>
+      </div>
+
+      <!-- 右手：拾取键 / 攻击键 -->
+      <div class="pad pad-right">
+        <button class="pad-btn pickup" data-key="pickup">拾取</button>
+        <button class="pad-btn attack" data-key="attack">攻击</button>
+      </div>
+    </div>
+
+    <!-- ================= 主菜单 ================= -->
+    <div id="home" class="layer screen">
+      <div class="home-bg"></div>
+      <div class="home-head">
+        <h1>芒兽限时行</h1>
+        <p class="sub">横屏闯关 · 六关限时 · 每关独立排行榜</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-btn" data-nav="nick">
+          <span class="menu-ico">👤</span>
+          <span class="menu-txt">昵称登录</span>
+          <span class="menu-val" id="menuNick">未登录</span>
+        </button>
+        <button class="menu-btn" data-nav="char">
+          <span class="menu-ico">🐾</span>
+          <span class="menu-txt">角色选择</span>
+          <span class="menu-val" id="menuChar">Lumi（鲁米）</span>
+        </button>
+        <button class="menu-btn" data-nav="level">
+          <span class="menu-ico">🗺️</span>
+          <span class="menu-txt">关卡选择</span>
+          <span class="menu-val" id="menuLevel">第 1 关</span>
+        </button>
+        <button class="menu-btn" data-nav="rank">
+          <span class="menu-ico">🏆</span>
+          <span class="menu-txt">排行榜</span>
+          <span class="menu-val">第 1-6 关用时排名</span>
+        </button>
+      </div>
+      <div class="theme-row">
+        <span class="theme-label">主题</span>
+        <button class="theme-chip" data-theme="warm">暖色可爱风</button>
+        <button class="theme-chip" data-theme="cool">冷色科技风</button>
+        <button class="theme-chip" data-theme="rainbow">五彩缤纷炫彩风</button>
+      </div>
+      <p class="home-foot">左手摇杆：往上跳 / 往下变小 / 左右移动　·　右手：拾取（靠近掉落道具后点）· 攻击（冷却 5 秒，射程 2 米）</p>
+    </div>
+
+    <!-- ================= 昵称登录页 ================= -->
+    <div id="screenNick" class="layer screen page hidden">
+      <div class="page-head">
+        <button class="back-btn" data-back="1">← 返回</button>
+        <h2>昵称登录</h2>
+      </div>
+      <div class="page-body center">
+        <div class="card nick-card">
+          <p class="page-tip">登录昵称后，你的闯关用时才会记入排行榜。</p>
+          <div class="login-row">
+            <input id="nickInput" maxlength="8" placeholder="输入 1-8 个字的昵称" />
+            <button id="btnLogin" class="btn small">登录</button>
+          </div>
+          <p class="login-tip" id="loginTip">当前状态：未登录</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 角色选择页 ================= -->
+    <div id="screenChar" class="layer screen page hidden">
+      <div class="page-head">
+        <button class="back-btn" data-back="1">← 返回</button>
+        <h2>角色选择</h2>
+      </div>
+      <div class="page-body">
+        <div class="chars" id="charList"></div>
+      </div>
+    </div>
+
+    <!-- ================= 关卡选择页 ================= -->
+    <div id="screenLevel" class="layer screen page hidden">
+      <div class="page-head">
+        <button class="back-btn" data-back="1">← 返回</button>
+        <h2>关卡选择 <span class="h2-sub">（一关一关闯，通关后可自由选择）</span></h2>
+      </div>
+      <div class="page-body">
+        <div class="levels" id="levelList"></div>
+        <div class="level-actions">
+          <button id="btnStart" class="btn start">开始闯关</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 排行榜页 ================= -->
+    <div id="screenRank" class="layer screen page hidden">
+      <div class="page-head">
+        <button class="back-btn" data-back="1">← 返回</button>
+        <h2>排行榜</h2>
+      </div>
+      <div class="page-body">
+        <div class="rank-tabs" id="rankTabs"></div>
+        <div class="rank-list" id="rankList"></div>
+      </div>
+    </div>
+
+    <!-- ================= 弹窗层 ================= -->
+    <div id="overlay" class="layer hidden">
+
+      <!-- 关卡提示 -->
+      <div class="modal" id="modalTip">
+        <div class="modal-head">闯关须知</div>
+        <p class="modal-body-text">终点是随机产生的哦！</p>
+        <div class="modal-actions"><button class="btn" data-close="1">关闭</button></div>
+      </div>
+
+      <!-- 结算 -->
+      <div class="modal" id="modalWin">
+        <div class="modal-head">闯关成功！</div>
+        <div class="result-row"><span>我的用时</span><b id="winTime">00:00.0</b></div>
+        <div class="result-row"><span>本关排名</span><b id="winRank">第 1 名</b></div>
+        <div class="result-row small-row" id="winUnlock"></div>
+        <div class="modal-actions wrap">
+          <button class="btn ghost" id="btnWinRank">查看排行榜</button>
+          <button class="btn ghost" id="btnWinChar">更换角色</button>
+          <button class="btn" id="btnWinNext">下一关</button>
+          <button class="btn ghost" id="btnWinHome">主菜单</button>
+        </div>
+      </div>
+
+      <!-- 失败 -->
+      <div class="modal" id="modalLose">
+        <div class="modal-head fail">闯关失败</div>
+        <p class="modal-body-text">五颗心都没有了…再试一次吧！</p>
+        <div class="modal-actions">
+          <button class="btn" id="btnRetry">重新挑战</button>
+          <button class="btn ghost" id="btnLoseHome">返回主菜单</button>
+        </div>
+      </div>
+
+      <!-- 角色介绍 -->
+      <div class="modal" id="modalChar">
+        <div class="modal-head" id="charName">角色</div>
+        <div class="char-detail">
+          <div class="char-detail-img"><img id="charPic" alt="" /></div>
+          <p class="modal-body-text" id="charIntro"></p>
+        </div>
+        <div class="modal-actions"><button class="btn" data-close="1">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="rotateHint" class="layer hidden">
+      <div class="rotate-card">
+        <div class="rotate-icon">📱↻</div>
+        <p>请横屏游玩《芒兽限时行》</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
